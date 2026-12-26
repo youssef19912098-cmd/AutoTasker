@@ -5,8 +5,10 @@ import org.json.JSONObject
 import java.util.UUID
 
 enum class TaskActionType(val labelAr: String) {
+    SMART_COMMAND("أمر ذكي حر / AI (أي تطبيق أو جهة اتصال)"),
+    WHATSAPP_LIVE_LOCATION("واتساب: إرسال الموقع المباشر (اسم / جروب / رقم)"),
+    WHATSAPP_MESSAGE("واتساب: إرسال رسالة (اسم / جروب / رقم)"),
     OPEN_APP("فتح تطبيق فقط"),
-    WHATSAPP_LIVE_LOCATION("واتساب: إرسال الموقع المباشر لجروب"),
     CLICK_TEXT("فتح تطبيق والضغط على نص معين")
 }
 
@@ -17,8 +19,9 @@ data class ScheduledTask(
     val hour: Int,
     val minute: Int,
     val enabled: Boolean = true,
-    val actionType: TaskActionType = TaskActionType.OPEN_APP,
-    val targetText: String = ""
+    val actionType: TaskActionType = TaskActionType.SMART_COMMAND,
+    val targetText: String = "",
+    val messageText: String = ""
 ) {
     fun toJson(): JSONObject = JSONObject().apply {
         put("id", id)
@@ -29,6 +32,7 @@ data class ScheduledTask(
         put("enabled", enabled)
         put("actionType", actionType.name)
         put("targetText", targetText)
+        put("messageText", messageText)
     }
 
     fun formattedTime(): String = String.format("%02d:%02d", hour, minute)
@@ -37,16 +41,17 @@ data class ScheduledTask(
         fun fromJson(obj: JSONObject): ScheduledTask {
             val typeName = obj.optString("actionType", TaskActionType.OPEN_APP.name)
             val actionType = runCatching { TaskActionType.valueOf(typeName) }
-                .getOrDefault(TaskActionType.OPEN_APP)
+                .getOrDefault(TaskActionType.SMART_COMMAND)
             return ScheduledTask(
                 id = obj.getString("id"),
                 title = obj.getString("title"),
-                packageName = obj.getString("packageName"),
+                packageName = obj.optString("packageName", ""),
                 hour = obj.getInt("hour"),
                 minute = obj.getInt("minute"),
                 enabled = obj.optBoolean("enabled", true),
                 actionType = actionType,
-                targetText = obj.optString("targetText", "")
+                targetText = obj.optString("targetText", ""),
+                messageText = obj.optString("messageText", "")
             )
         }
 

@@ -16,18 +16,41 @@
     <!-- Optional: foreground service for long-running tasks -->
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
 
-    <!-- Allow querying installed apps to launch them -->
+    <!-- Allow querying installed apps to launch them dynamically -->
     <uses-permission android:name="android.permission.QUERY_ALL_PACKAGES" />
+
+    <!-- Voice commands -->
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+
+    <!-- Optional AI Brain API calls (only used when user enables AI & adds a key) -->
+    <uses-permission android:name="android.permission.INTERNET" />
+
+    <!-- Notifications (Android 13+) -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+
+    <queries>
+        <intent>
+            <action android:name="android.speech.RecognitionService" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.MAIN" />
+            <category android:name="android.intent.category.LAUNCHER" />
+        </intent>
+    </queries>
 
     <application
         android:allowBackup="true"
+        android:icon="@mipmap/ic_launcher"
+        android:roundIcon="@mipmap/ic_launcher_round"
         android:label="@string/app_name"
         android:supportsRtl="true"
-        android:theme="@style/Theme.AutoTasker">
+        android:theme="@style/Theme.AutoTasker"
+        android:usesCleartextTraffic="true">
 
         <activity
             android:name=".MainActivity"
             android:exported="true"
+            android:windowSoftInputMode="adjustResize"
             android:theme="@style/Theme.AutoTasker">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -53,6 +76,15 @@
         <receiver
             android:name=".TaskAlarmReceiver"
             android:exported="false" />
+
+        <!-- Reschedule alarms after device reboot -->
+        <receiver
+            android:name=".BootReceiver"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+            </intent-filter>
+        </receiver>
 
     </application>
 
