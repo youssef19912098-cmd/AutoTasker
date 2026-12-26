@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_name">AutoTasker</string>
+    <string name="accessibility_service_label">AutoTasker - خدمة الأتمتة</string>
+    <string name="accessibility_service_description">تتيح هذه الخدمة للتطبيق فتح التطبيقات الأخرى وتنفيذ المهام المجدولة نيابةً عنك مثل النقر على الأزرار وكتابة النصوص.</string>
+</resources>
