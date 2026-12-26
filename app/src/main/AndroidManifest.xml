@@ -49,6 +49,11 @@
                 android:resource="@xml/accessibility_service_config" />
         </service>
 
+        <!-- Alarm receiver for executing scheduled tasks -->
+        <receiver
+            android:name=".TaskAlarmReceiver"
+            android:exported="false" />
+
     </application>
 
 </manifest>
